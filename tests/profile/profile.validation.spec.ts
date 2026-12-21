@@ -5,17 +5,17 @@ import { test, expect } from '@playwright/test';
 // ============================================================
 
 const loginData = {
-  user: 'anuradha.learn@gmail.com',
-  password: 'Play@1234#$',
+  username: 'satya.luckyanne@gmail.com',
+  password: 'QA_Automation@2026',
   baseUrl: 'https://qa-cart.com/',
 };
 
 const billingAddress = {
-  firstName: 'Anuradha',
-  lastName: 'Agarwal',
-  street: '123 Test Street',
-  city: 'Dubai',
-  country: 'AE',
+  firstName: 'suresh',
+  lastName: 'nemani',
+  street: '456 street',
+  city: 'Mumbai',
+  country: 'IN',
 };
 
 // ============================================================
@@ -29,7 +29,7 @@ test.beforeEach(async ({ page }) => {
     // Login using registered user credentials
     await page.getByRole('textbox', {
         name: 'Username or email address'
-    }).fill(loginData.user);
+    }).fill(loginData.username);
 
     await page.getByRole('textbox', {
         name: 'Password Required'
@@ -51,7 +51,7 @@ test.beforeEach(async ({ page }) => {
 // ============================================================
 test.describe('Profile Management  @profile', () => {
   test(
-    'registered user successfully updates billing address @regression',
+    'registered user successfully updates billing address @regression @sanity',
     async ({ page }) => {
 
       // --------------------------------------------------------

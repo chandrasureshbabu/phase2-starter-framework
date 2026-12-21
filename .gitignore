@@ -1,0 +1,15 @@
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+#env files
+.env
+/auth/storageState.json
+
+#backupfiles
+playwright.config.origin.ts

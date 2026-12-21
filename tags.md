@@ -7,6 +7,7 @@
 | @smoke | Critical path alive | Everyone | Every commit | Max 5 minutes total |
 | @regression | Full coverage | CI, QA | Nightly, pre-release | All implemented tests |
 | @critical | Revenue path | QA lead | Pre-production | Failure = immediate impact |
+| @sanity | Critical path alive | Everyone | Every commit | Max 5 minutes total |
 
 ## Type Tags — applied to describe blocks
 

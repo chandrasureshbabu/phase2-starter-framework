@@ -4,8 +4,8 @@ import { test, expect } from '@playwright/test';
 // Login Test Data
 // ─────────────────────────────────────────────
 const loginData = {
-    user: 'anuradha.learn@gmail.com',
-    password: 'Play@1234#$',
+    user: 'satya.luckyanne@gmail.com',
+    password: 'QA_Automation@2026',
     baseUrl: 'https://qa-cart.com/',
 };
 
