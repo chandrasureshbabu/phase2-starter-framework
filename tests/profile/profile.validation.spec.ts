@@ -1,243 +1,251 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from "@playwright/test";
 
 // ============================================================
 // Test Data
 // ============================================================
 
 const loginData = {
-  username: 'satya.luckyanne@gmail.com',
-  password: 'QA_Automation@2026',
-  baseUrl: 'https://qa-cart.com/',
+  username: "satya.luckyanne@gmail.com",
+  password: "QA_Automation@2026",
+  baseUrl: "https://qa-cart.com/",
 };
 
 const billingAddress = {
-  firstName: 'suresh',
-  lastName: 'nemani',
-  street: '456 street',
-  city: 'Mumbai',
-  country: 'IN',
+  firstName: "suresh",
+  lastName: "nemani",
+  street: "456 street",
+  city: "Hyderabad",
+  country: "India",
+  state: "Telangana",
+  pinCode: "400001",
 };
 
 // ============================================================
 // Shared Login Hook
 // ============================================================
 test.beforeEach(async ({ page }) => {
+  // Navigate to application
+  await page.goto(loginData.baseUrl);
 
-    // Navigate to application
-    await page.goto(loginData.baseUrl);
+  // Login using registered user credentials
+  await page
+    .getByRole("textbox", {
+      name: "Username or email address",
+    })
+    .fill(loginData.username);
 
-    // Login using registered user credentials
-    await page.getByRole('textbox', {
-        name: 'Username or email address'
-    }).fill(loginData.username);
+  await page
+    .getByRole("textbox", {
+      name: "Password Required",
+    })
+    .fill(loginData.password);
 
-    await page.getByRole('textbox', {
-        name: 'Password Required'
-    }).fill(loginData.password);
+  await page
+    .getByRole("button", {
+      name: "Log in",
+    })
+    .click();
 
-    await page.getByRole('button', {
-        name: 'Log in'
-    }).click();
-
-    // Verify login succeeded
-    await expect(
-        page.getByLabel('Account pages')
-            .getByRole('link', { name: 'Log out' })
-    ).toBeVisible();
+  // Verify login succeeded
+  await expect(
+    page.getByLabel("Account pages").getByRole("link", { name: "Log out" }),
+  ).toBeVisible();
 });
 
 // ============================================================
 // Billing Address Update Test
 // ============================================================
-test.describe('Profile Management  @profile', () => {
-  test(
-    'registered user successfully updates billing address @regression @sanity',
-    async ({ page }) => {
+test.describe("Profile Management  @profile", () => {
+  test("registered user successfully updates billing address @regression @sanity", async ({
+    page,
+  }) => {
+    // --------------------------------------------------------
+    // Step 1 - Navigate to Billing Address Page
+    // --------------------------------------------------------
 
-      // --------------------------------------------------------
-      // Step 1 - Navigate to Billing Address Page
-      // --------------------------------------------------------
+    await test.step("Navigate to Billing Address page", async () => {
+      await page.goto("https://qa-cart.com/edit-address");
 
-      await test.step('Navigate to Billing Address page', async () => {
+      await expect(
+        page.getByRole("heading", {
+          name: "Billing address",
+        }),
+      ).toBeVisible();
+    });
 
-        await page.goto('https://qa-cart.com/edit-address');
+    // --------------------------------------------------------
+    // Step 2 - Open Edit Billing Address Form
+    // --------------------------------------------------------
 
-        await expect(
-          page.getByRole('heading', {
-            name: 'Billing address'
-          })
-        ).toBeVisible();
-
+    await test.step("Open Edit Billing Address form", async () => {
+      const editBillingLink = page.getByRole("link", {
+        name: "Edit Billing address",
       });
 
-      // --------------------------------------------------------
-      // Step 2 - Open Edit Billing Address Form
-      // --------------------------------------------------------
+      await expect(editBillingLink).toBeEnabled();
 
-      await test.step('Open Edit Billing Address form', async () => {
+      await Promise.all([
+        page.waitForURL(/edit-billing-address|edit-address/),
+        editBillingLink.click(),
+      ]);
 
-        const editBillingLink = page.getByRole(
-          'link',
-          { name: 'Edit Billing address' }
+      await page.waitForLoadState("domcontentloaded");
+
+      await expect(
+        page.getByRole("heading", {
+          name: "Billing address",
+        }),
+      ).toBeVisible();
+    });
+
+    // --------------------------------------------------------
+    // Step 3 - Update Billing Address
+    // --------------------------------------------------------
+
+    await test.step("Update billing address details", async () => {
+      await page.getByLabel("First name").fill(billingAddress.firstName);
+
+      await page.getByLabel("Last name").fill(billingAddress.lastName);
+
+      await page.getByLabel("Street address").fill(billingAddress.street);
+
+      await page.getByLabel("Town / City").fill(billingAddress.city);
+
+      await page
+        .getByRole("combobox", {
+          name: "Country / Region",
+        })
+        .click();
+      await page
+        .getByRole("option", {
+          name: billingAddress.country,
+          exact: true,
+        })
+        .click();
+
+      // ---- State field: locator logic based on the selected country ----
+      // Selecting a country makes the site swap the state field:
+      //   India -> <select id="billing_state">, label "State"
+      //   UAE   -> <input id="billing_state">, label "State / County (optional)"
+      //
+      // 1. Locate by id: the label and element type change, the id does not.
+      // 2. Read the tag name to find out which type of field is shown.
+      // 3. Use the matching action: selectOption() only works on a <select>,
+      //    and fill() does not work on a <select>.
+      //
+      // Keep this after the country selection. evaluate() and isVisible() read
+      // the page as it is at that moment; they do not wait for a later swap.
+      /**
+       * #billing_state is a CSS selector for id="billing_state". A locator doesn't search the page yet, so there is no await. 
+       * It finds the element fresh each time you use it.
+       */
+      const stateField = page.locator("#billing_state");
+      /**
+       * evaluate() runs your function inside the browser,
+       *  where el is the real HTML element. tagName returns the tag in uppercase for HTML elements, such as "SELECT" or "INPUT". 
+       * That is why the next line compares with "SELECT", not "select".
+       */
+      const stateFieldTag = await stateField.evaluate((el) => el.tagName);
+        //. Dropdown case
+      if (stateFieldTag === "SELECT") {
+        // Dropdown (e.g. India): state must exactly match an option label.
+        await stateField.selectOption({ label: billingAddress.state });
+        await expect(stateField.locator("option:checked")).toHaveText(
+          billingAddress.state,
         );
+        //Text box case
+      } else if (await stateField.isVisible()) {
+        // Free-text input (e.g. UAE).
+        await stateField.fill(billingAddress.state);
+        await expect(stateField).toHaveValue(billingAddress.state);
+      } else {
+        // Field is hidden for this country, so there is nothing to fill.
+        console.log(
+          `No state required for this country: ${billingAddress.country}`,
+        );
+      }
 
-        await expect(editBillingLink).toBeEnabled();
+      // Fill the PIN code only when the selected country shows the field.
+      // Located by id because the label changes per country (PIN Code, ZIP Code...).
+      const pinCodeField = page.locator("#billing_postcode");
+      if (await pinCodeField.isVisible()) {
+        await pinCodeField.fill(billingAddress.pinCode);
+        await expect(pinCodeField).toHaveValue(billingAddress.pinCode);
+      } else {
+        console.log(
+          `No pincode required for this country: ${billingAddress.country}`,
+        );
+      }
 
-        await Promise.all([
-          page.waitForURL(/edit-billing-address|edit-address/),
-          editBillingLink.click()
-        ]);
+      // Verify entered values before saving
 
-        await page.waitForLoadState('domcontentloaded');
+      await expect(page.getByLabel("First name")).toHaveValue(
+        billingAddress.firstName,
+      );
 
-        await expect(
-          page.getByRole('heading', {
-            name: 'Billing address'
-          })
-        ).toBeVisible();
+      await expect(page.getByLabel("Last name")).toHaveValue(
+        billingAddress.lastName,
+      );
 
+      await expect(page.getByLabel("Town / City")).toHaveValue(
+        billingAddress.city,
+      );
+    });
+
+    // --------------------------------------------------------
+    // Step 4 - Save Billing Address
+    // --------------------------------------------------------
+
+    await test.step("Save updated billing address", async () => {
+      const saveButton = page.getByRole("button", { name: "SAVE ADDRESS" });
+
+      await expect(saveButton).toBeEnabled();
+
+      await saveButton.click();
+
+      await expect(
+        page.getByText("Address changed successfully."),
+      ).toBeVisible();
+    });
+
+    // --------------------------------------------------------
+    // Step 5 - Verify Saved Address
+    // --------------------------------------------------------
+
+    await test.step("Verify updated billing address is displayed", async () => {
+      const billingSection = page.locator('[class*="woocommerce-Address"]');
+
+      const addressBlock = billingSection.locator("address");
+
+      await expect(addressBlock).toContainText(billingAddress.firstName);
+
+      await expect(addressBlock).toContainText(billingAddress.lastName);
+
+      await expect(addressBlock).toContainText(billingAddress.street);
+
+      await expect(addressBlock).toContainText(billingAddress.city);
+    });
+
+    // --------------------------------------------------------
+    // Step 6 - Logout
+    // --------------------------------------------------------
+
+    await test.step("Logout from application", async () => {
+      const logoutLink = page.getByLabel("Account pages").getByRole("link", {
+        name: "Log out",
       });
 
-      // --------------------------------------------------------
-      // Step 3 - Update Billing Address
-      // --------------------------------------------------------
+      await expect(logoutLink).toBeEnabled();
 
-      await test.step('Update billing address details', async () => {
+      await Promise.all([page.waitForURL(/qa-cart/), logoutLink.click()]);
 
-        await page
-          .getByLabel('First name')
-          .fill(billingAddress.firstName);
+      await page.waitForLoadState("domcontentloaded");
 
-        await page
-          .getByLabel('Last name')
-          .fill(billingAddress.lastName);
-
-        await page
-          .getByLabel('Street address')
-          .fill(billingAddress.street);
-
-        await page
-          .getByLabel('Town / City')
-          .fill(billingAddress.city);
-
-        await page
-          .locator('#billing_country')
-          .selectOption({
-            value: billingAddress.country
-          });
-
-        // Verify entered values before saving
-
-        await expect(
-          page.getByLabel('First name')
-        ).toHaveValue(
-          billingAddress.firstName
-        );
-
-        await expect(
-          page.getByLabel('Last name')
-        ).toHaveValue(
-          billingAddress.lastName
-        );
-
-        await expect(
-          page.getByLabel('Town / City')
-        ).toHaveValue(
-          billingAddress.city
-        );
-
-      });
-
-      // --------------------------------------------------------
-      // Step 4 - Save Billing Address
-      // --------------------------------------------------------
-
-      await test.step('Save updated billing address', async () => {
-
-        const saveButton = page.getByRole(
-          'button',
-          { name: 'SAVE ADDRESS' }
-        );
-
-        await expect(saveButton).toBeEnabled();
-
-        await saveButton.click();
-
-        await expect(
-          page.getByText(
-            'Address changed successfully.'
-          )
-        ).toBeVisible();
-
-      });
-
-      // --------------------------------------------------------
-      // Step 5 - Verify Saved Address
-      // --------------------------------------------------------
-
-      await test.step('Verify updated billing address is displayed', async () => {
-
-        const billingSection = page.locator(
-          '[class*="woocommerce-Address"]'
-        );
-
-        const addressBlock =
-          billingSection.locator('address');
-
-        await expect(addressBlock)
-          .toContainText(
-            billingAddress.firstName
-          );
-
-        await expect(addressBlock)
-          .toContainText(
-            billingAddress.lastName
-          );
-
-        await expect(addressBlock)
-          .toContainText(
-            billingAddress.street
-          );
-
-        await expect(addressBlock)
-          .toContainText(
-            billingAddress.city
-          );
-
-      });
-
-      // --------------------------------------------------------
-      // Step 6 - Logout
-      // --------------------------------------------------------
-
-      await test.step('Logout from application', async () => {
-
-        const logoutLink = page
-          .getByLabel('Account pages')
-          .getByRole('link', {
-            name: 'Log out'
-          });
-
-        await expect(logoutLink).toBeEnabled();
-
-        await Promise.all([
-          page.waitForURL(/qa-cart/),
-          logoutLink.click()
-        ]);
-
-        await page.waitForLoadState(
-          'domcontentloaded'
-        );
-
-        await expect(
-          page.getByRole('button', {
-            name: 'LOG IN'
-          })
-        ).toBeVisible();
-
-      });
-
-    }
-  )
-}
-)
+      await expect(
+        page.getByRole("button", {
+          name: "LOG IN",
+        }),
+      ).toBeVisible();
+    });
+  });
+});
