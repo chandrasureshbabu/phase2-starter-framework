@@ -1,0 +1,11 @@
+[
+    {
+      "firstName": "suresh",
+      "lastName": "nemani",
+      "street": "456 street",
+      "city": "Hyderabad",
+      "country": "India",
+      "state": "Telangana",
+      "pinCode": "400001"
+    }
+]

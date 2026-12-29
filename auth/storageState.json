@@ -1,0 +1,145 @@
+{
+  "cookies": [
+    {
+      "name": "wordpress_sec_34d70385d4fc1bd6464bdf3511161392",
+      "value": "satya.luckyanne%7C1798710207%7CaNiWeiYAWgpKED6D4xuo59A15rwsLRwf5s0FACAtnMO%7C35f33f47c6b277530dc03180246f1abb57e97c116103e0961c15f0e7110ef205",
+      "domain": "qa-cart.com",
+      "path": "/wp-content/plugins",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "wordpress_sec_34d70385d4fc1bd6464bdf3511161392",
+      "value": "satya.luckyanne%7C1798710207%7CaNiWeiYAWgpKED6D4xuo59A15rwsLRwf5s0FACAtnMO%7C35f33f47c6b277530dc03180246f1abb57e97c116103e0961c15f0e7110ef205",
+      "domain": "qa-cart.com",
+      "path": "/wp-admin",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "sbjs_migrations",
+      "value": "1418474375998%3D1",
+      "domain": ".qa-cart.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "sbjs_current_add",
+      "value": "fd%3D2026-12-29%2009%3A13%3A26%7C%7C%7Cep%3Dhttps%3A%2F%2Fqa-cart.com%2F%7C%7C%7Crf%3D%28none%29",
+      "domain": ".qa-cart.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "sbjs_first_add",
+      "value": "fd%3D2026-12-29%2009%3A13%3A26%7C%7C%7Cep%3Dhttps%3A%2F%2Fqa-cart.com%2F%7C%7C%7Crf%3D%28none%29",
+      "domain": ".qa-cart.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "sbjs_current",
+      "value": "typ%3Dtypein%7C%7C%7Csrc%3D%28direct%29%7C%7C%7Cmdm%3D%28none%29%7C%7C%7Ccmp%3D%28none%29%7C%7C%7Ccnt%3D%28none%29%7C%7C%7Ctrm%3D%28none%29%7C%7C%7Cid%3D%28none%29%7C%7C%7Cplt%3D%28none%29%7C%7C%7Cfmt%3D%28none%29%7C%7C%7Ctct%3D%28none%29",
+      "domain": ".qa-cart.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "sbjs_first",
+      "value": "typ%3Dtypein%7C%7C%7Csrc%3D%28direct%29%7C%7C%7Cmdm%3D%28none%29%7C%7C%7Ccmp%3D%28none%29%7C%7C%7Ccnt%3D%28none%29%7C%7C%7Ctrm%3D%28none%29%7C%7C%7Cid%3D%28none%29%7C%7C%7Cplt%3D%28none%29%7C%7C%7Cfmt%3D%28none%29%7C%7C%7Ctct%3D%28none%29",
+      "domain": ".qa-cart.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "sbjs_udata",
+      "value": "vst%3D1%7C%7C%7Cuip%3D%28none%29%7C%7C%7Cuag%3DMozilla%2F5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20Chrome%2F161.0.0.0%20Safari%2F537.36",
+      "domain": ".qa-cart.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "__cf_bm",
+      "value": "HrR0x0PRPK.J_6GzeM21lttgZzNqKnjelDy.1p825Bg-1798537406.8678129-1.0.1.1-MLKJItn1Q_HZQ6SjLHLieA9qexNIHoJpMBeN93NlLLCbBkyLA4rUZP3zZOf4ip7P4IF.zs7VueWqdT5H0IACGchLYSNx2jD89YnHQvQ6GLT5OvUgSS7z0q_OAkyrYRFT",
+      "domain": ".hostinger.com",
+      "path": "/",
+      "expires": 1798539206.736443,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None",
+      "partitionKey": "https://qa-cart.com",
+      "_crHasCrossSiteAncestor": true
+    },
+    {
+      "name": "_lscache_vary",
+      "value": "58c475e9a3121795e78d5fe92ae3974c",
+      "domain": "qa-cart.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "wordpress_logged_in_34d70385d4fc1bd6464bdf3511161392",
+      "value": "satya.luckyanne%7C1798710207%7CaNiWeiYAWgpKED6D4xuo59A15rwsLRwf5s0FACAtnMO%7C6fd6ba54703da11a0cc817e95e2815bd1b629cfbd64d1e9862041610c4b162c0",
+      "domain": "qa-cart.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "sbjs_session",
+      "value": "pgs%3D2%7C%7C%7Ccpg%3Dhttps%3A%2F%2Fqa-cart.com%2F",
+      "domain": ".qa-cart.com",
+      "path": "/",
+      "expires": 1798539208,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "https://qa-cart.com",
+      "localStorage": [
+        {
+          "name": "wc_cart_hash_42e07a6fb0efba4cfc1767210bc51039",
+          "value": ""
+        },
+        {
+          "name": "storeApiNonce",
+          "value": "{\"nonce\":\"e50ed1f4d6\",\"timestamp\":1798537408.081}"
+        },
+        {
+          "name": "storeApiCartData",
+          "value": "{\"coupons\":[],\"shippingRates\":[],\"shippingAddress\":{\"first_name\":\"\",\"last_name\":\"\",\"company\":\"\",\"address_1\":\"\",\"address_2\":\"\",\"city\":\"\",\"postcode\":\"\",\"country\":\"\",\"state\":\"\",\"phone\":\"\"},\"billingAddress\":{\"first_name\":\"\",\"last_name\":\"\",\"company\":\"\",\"address_1\":\"\",\"address_2\":\"\",\"city\":\"\",\"postcode\":\"\",\"country\":\"\",\"state\":\"\",\"phone\":\"\",\"email\":\"\"},\"items\":[],\"itemsCount\":0,\"itemsWeight\":0,\"crossSells\":[],\"needsShipping\":true,\"needsPayment\":false,\"hasCalculatedShipping\":true,\"fees\":[],\"totals\":{\"currency_code\":\"\",\"currency_symbol\":\"\",\"currency_minor_unit\":2,\"currency_decimal_separator\":\".\",\"currency_thousand_separator\":\",\",\"currency_prefix\":\"\",\"currency_suffix\":\"\",\"total_items\":\"0\",\"total_items_tax\":\"0\",\"total_fees\":\"0\",\"total_fees_tax\":\"0\",\"total_discount\":\"0\",\"total_discount_tax\":\"0\",\"total_shipping\":\"0\",\"total_shipping_tax\":\"0\",\"total_price\":\"0\",\"total_tax\":\"0\",\"tax_lines\":[]},\"errors\":[],\"paymentMethods\":[],\"paymentRequirements\":[],\"extensions\":{}}"
+        }
+      ]
+    }
+  ]
+}

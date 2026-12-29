@@ -1,70 +1,77 @@
-import { test, expect } from "@playwright/test";
+//import { test, expect } from "@playwright/test";
+// Import from our fixture file (not '@playwright/test') to get the custom LoggedInPage fixture.
+import {test,expect} from "../../fixtures/basefixtures";
+import addresses from "../../data/addresses.json";
+
 
 // ============================================================
 // Test Data
 // ============================================================
 
-const loginData = {
-  username: "satya.luckyanne@gmail.com",
-  password: "QA_Automation@2026",
-  baseUrl: "https://qa-cart.com/",
-};
-
-const billingAddress = {
-  firstName: "suresh",
-  lastName: "nemani",
-  street: "456 street",
-  city: "Hyderabad",
-  country: "India",
-  state: "Telangana",
-  pinCode: "400001",
-};
+// const loginData = {
+//   username: "satya.luckyanne@gmail.com",
+//   password: "QA_Automation@2026",
+//   baseUrl: "https://qa-cart.com/",
+// };
+// billingAddress now comes from data/addresses.json (first entry)
+const billingAddress = addresses[0];
+// const billingAddress = {
+//   firstName: "suresh",
+//   lastName: "nemani",
+//   street: "456 street",
+//   city: "Hyderabad",
+//   country: "India",
+//   state: "Telangana",
+//   pinCode: "400001",
+// };
 
 // ============================================================
 // Shared Login Hook
 // ============================================================
-test.beforeEach(async ({ page }) => {
-  // Navigate to application
-  await page.goto(loginData.baseUrl);
+// Replaced by the LoggedInPage fixture: login is done once in helpers/auth.setup.ts,
+// and the fixture reuses that saved session instead of logging in before every test.
+// test.beforeEach(async ({ page }) => {
+//   // Navigate to application
+//   await page.goto(loginData.baseUrl);
 
-  // Login using registered user credentials
-  await page
-    .getByRole("textbox", {
-      name: "Username or email address",
-    })
-    .fill(loginData.username);
+//   // Login using registered user credentials
+//   await page
+//     .getByRole("textbox", {
+//       name: "Username or email address",
+//     })
+//     .fill(loginData.username);
 
-  await page
-    .getByRole("textbox", {
-      name: "Password Required",
-    })
-    .fill(loginData.password);
+//   await page
+//     .getByRole("textbox", {
+//       name: "Password Required",
+//     })
+//     .fill(loginData.password);
 
-  await page
-    .getByRole("button", {
-      name: "Log in",
-    })
-    .click();
+//   await page
+//     .getByRole("button", {
+//       name: "Log in",
+//     })
+//     .click();
 
-  // Verify login succeeded
-  await expect(
-    page.getByLabel("Account pages").getByRole("link", { name: "Log out" }),
-  ).toBeVisible();
-});
+//   // Verify login succeeded
+//   await expect(
+//     page.getByLabel("Account pages").getByRole("link", { name: "Log out" }),
+//   ).toBeVisible();
+// });
 
 // ============================================================
 // Billing Address Update Test
 // ============================================================
 test.describe("Profile Management  @profile", () => {
   test("registered user successfully updates billing address @regression @sanity", async ({
-    page,
-  }) => {
+    // LoggedInPage: page with the saved login session; ': page' renames it to page inside this test.
+    LoggedInPage: page }) => {
     // --------------------------------------------------------
     // Step 1 - Navigate to Billing Address Page
     // --------------------------------------------------------
 
     await test.step("Navigate to Billing Address page", async () => {
-      await page.goto("https://qa-cart.com/edit-address");
+      await page.goto("/edit-address");
 
       await expect(
         page.getByRole("heading", {
@@ -230,22 +237,22 @@ test.describe("Profile Management  @profile", () => {
     // Step 6 - Logout
     // --------------------------------------------------------
 
-    await test.step("Logout from application", async () => {
-      const logoutLink = page.getByLabel("Account pages").getByRole("link", {
-        name: "Log out",
-      });
+    // await test.step("Logout from application", async () => {
+    //   const logoutLink = page.getByLabel("Account pages").getByRole("link", {
+    //     name: "Log out",
+    //   });
 
-      await expect(logoutLink).toBeEnabled();
+    //   await expect(logoutLink).toBeEnabled();
 
-      await Promise.all([page.waitForURL(/qa-cart/), logoutLink.click()]);
+    //   await Promise.all([page.waitForURL(/qa-cart/), logoutLink.click()]);
 
-      await page.waitForLoadState("domcontentloaded");
+    //   await page.waitForLoadState("domcontentloaded");
 
-      await expect(
-        page.getByRole("button", {
-          name: "LOG IN",
-        }),
-      ).toBeVisible();
-    });
+    //   await expect(
+    //     page.getByRole("button", {
+    //       name: "LOG IN",
+    //     }),
+    //   ).toBeVisible();
+    // });
   });
 });

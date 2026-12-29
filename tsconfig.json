@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "commonjs",
+    // ERROR FIX: "node" (node10) is deprecated in TypeScript 6 and removed in TypeScript 7.
+    // Old value: "moduleResolution": "node",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    // WARNING FIX: "esModuleInterop" is deprecated because it is now on by default.
+    // "esModuleInterop": true,
+    "strict": true,
+    "types": ["node"]
+  }
+}

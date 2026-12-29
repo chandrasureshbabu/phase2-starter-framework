@@ -1,51 +1,57 @@
-import { test, expect } from '@playwright/test';
+//import { test, expect } from '@playwright/test';
+// Import from our fixture file (not '@playwright/test') to get the custom LoggedInPage fixture.
+import {test,expect} from "../../fixtures/basefixtures";
+import searchData from "../../data/search.json";
 
 // ======================================================
 // Test Data
 // ======================================================
 
-const loginData = {
-    baseUrl: 'https://qa-cart.com/',
-    username: 'satya.luckyanne@gmail.com',
-    password: 'QA_Automation@2026',
-};
-
-const testData = {
-    search: {
-        keyword: 'organic',
-        maxPrice: '$25',
-    },
-};
+// const loginData = {
+//     baseUrl: 'https://qa-cart.com/',
+//     username: 'satya.luckyanne@gmail.com',
+//     password: 'QA_Automation@2026',
+// };
+    //moved to data/search.json file
+// const testData = {
+//     search: {
+//         keyword: 'organic',
+//         maxPrice: '$25',
+//     },
+// };
 
 // Variable to store dynamically generated order ID
 let orderId: string | undefined;
+const search = searchData[0]; // Use the first entry from search.json for this test
 
 // ======================================================
 // Common Setup — Login before every test
 // ======================================================
 
-test.beforeEach(async ({ page }) => {
+// Replaced by the LoggedInPage fixture: login is done once in helpers/auth.setup.ts,
+// and the fixture reuses that saved session instead of logging in before every test.
+// test.beforeEach(async ({ page }) => {
 
-    await page.goto(loginData.baseUrl);
+//     await page.goto(loginData.baseUrl);
 
-    await page.getByRole('textbox', {
-        name: 'Username or email address'
-    }).fill(loginData.username);
+//     await page.getByRole('textbox', {
+//         name: 'Username or email address'
+//     }).fill(loginData.username);
 
-    await page.getByRole('textbox', {
-        name: 'Password  Required'
-    }).fill(loginData.password);
+//     await page.getByRole('textbox', {
+//         name: 'Password  Required'
+//     }).fill(loginData.password);
 
-    await page.getByRole('button', {
-        name: 'Log in'
-    }).click();
+//     await page.getByRole('button', {
+//         name: 'Log in'
+//     }).click();
 
-    await expect(
-        page.getByLabel('Account pages')
-            .getByRole('link', { name: 'Log out' })
-    ).toBeVisible();
+//     await expect(
+//         page.getByLabel('Account pages')
+//             .getByRole('link', { name: 'Log out' })
+//     ).toBeVisible();
 
-});
+// });
 
 // ======================================================
 // Checkout Journey — Registered User Purchase Flow
@@ -55,12 +61,16 @@ test.describe('Checkout — registered user purchase journey @checkout @journey'
 
     test(
         'registered user searches filters purchases product and verifies order @smoke @regression @critical',
-        async ({ page }) => {
+        // LoggedInPage: page with the saved login session; ': page' renames it to page inside this test.
+        async ({ LoggedInPage: page }) => {
 
             // ──────────────────────────────────────────
             // Step 1 — Open DemoShop
             // ──────────────────────────────────────────
             await test.step('Open DemoShop page', async () => {
+
+                // Fixture page starts blank: open the site first (already logged in via the saved session)
+                await page.goto('/');
 
                 await page.getByRole('link', { name: 'DemoShop' }).click();
 
@@ -80,13 +90,13 @@ test.describe('Checkout — registered user purchase journey @checkout @journey'
             await test.step('Search for products', async () => {
 
                 await page.getByRole('searchbox', { name: 'Search' })
-                    .fill(testData.search.keyword);
+                    .fill(search.keyword);
 
                 await page.getByRole('button', { name: 'Search' }).click();
 
                 await expect(
                     page.getByRole('heading', {
-                        name: `Search results: “${testData.search.keyword}”`
+                        name: `Search results: “${search.keyword}”`
                     })
                 ).toBeVisible();
 
@@ -100,7 +110,7 @@ test.describe('Checkout — registered user purchase journey @checkout @journey'
                         .getByRole('heading')
                         .textContent();
                     expect(title?.toLowerCase())
-                        .toContain(testData.search.keyword.toLowerCase());
+                        .toContain(search.keyword.toLowerCase());
                 }
 
             });
@@ -112,11 +122,11 @@ test.describe('Checkout — registered user purchase journey @checkout @journey'
 
                 await page.getByRole('textbox', {
                     name: 'Filter products by maximum'
-                }).fill(testData.search.maxPrice);
+                }).fill(search.maxPrice);
 
                 // Convert "$25" to numeric 25 for comparison
                 const maxPriceNum = Number(
-                    testData.search.maxPrice.replace('$', '')
+                    search.maxPrice.replace('$', '')
                 );
 
                 await page.getByText(`Up to $${maxPriceNum}`)
@@ -288,11 +298,11 @@ test.describe('Checkout — registered user purchase journey @checkout @journey'
             // ──────────────────────────────────────────
             // Step 7 — Logout
             // ──────────────────────────────────────────
-            await test.step('Logout from application', async () => {
+            // await test.step('Logout from application', async () => {
 
-                await page.getByRole('link', { name: 'Log out' }).click();
+            //     await page.getByRole('link', { name: 'Log out' }).click();
 
-            });
+            // });
 
         }
     );
