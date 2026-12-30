@@ -2,7 +2,7 @@
   "cookies": [
     {
       "name": "wordpress_sec_34d70385d4fc1bd6464bdf3511161392",
-      "value": "satya.luckyanne%7C1798722271%7C764kK2AtaMoVAl4h8d554jL2KHS2IOEsfMaCzNyb4jP%7C82d7e607b9e6180fcd4633913ebd73cf50de1c0005338d3017bfa9abf6d55650",
+      "value": "satya.luckyanne%7C1798740034%7CVshbLNpgtFpuQCe2RBeGylvj8lB85iPTEVNfWns3Orw%7C5e6c1b93822d7ac3a7b0d4fdf598d574e46f4fcc5e845fc5cea4d386d5e76313",
       "domain": "qa-cart.com",
       "path": "/wp-content/plugins",
       "expires": -1,
@@ -12,7 +12,7 @@
     },
     {
       "name": "wordpress_sec_34d70385d4fc1bd6464bdf3511161392",
-      "value": "satya.luckyanne%7C1798722271%7C764kK2AtaMoVAl4h8d554jL2KHS2IOEsfMaCzNyb4jP%7C82d7e607b9e6180fcd4633913ebd73cf50de1c0005338d3017bfa9abf6d55650",
+      "value": "satya.luckyanne%7C1798740034%7CVshbLNpgtFpuQCe2RBeGylvj8lB85iPTEVNfWns3Orw%7C5e6c1b93822d7ac3a7b0d4fdf598d574e46f4fcc5e845fc5cea4d386d5e76313",
       "domain": "qa-cart.com",
       "path": "/wp-admin",
       "expires": -1,
@@ -32,7 +32,7 @@
     },
     {
       "name": "sbjs_current_add",
-      "value": "fd%3D2026-12-29%2012%3A34%3A30%7C%7C%7Cep%3Dhttps%3A%2F%2Fqa-cart.com%2F%7C%7C%7Crf%3D%28none%29",
+      "value": "fd%3D2026-12-29%2017%3A30%3A33%7C%7C%7Cep%3Dhttps%3A%2F%2Fqa-cart.com%2F%7C%7C%7Crf%3D%28none%29",
       "domain": ".qa-cart.com",
       "path": "/",
       "expires": -1,
@@ -42,7 +42,7 @@
     },
     {
       "name": "sbjs_first_add",
-      "value": "fd%3D2026-12-29%2012%3A34%3A30%7C%7C%7Cep%3Dhttps%3A%2F%2Fqa-cart.com%2F%7C%7C%7Crf%3D%28none%29",
+      "value": "fd%3D2026-12-29%2017%3A30%3A33%7C%7C%7Cep%3Dhttps%3A%2F%2Fqa-cart.com%2F%7C%7C%7Crf%3D%28none%29",
       "domain": ".qa-cart.com",
       "path": "/",
       "expires": -1,
@@ -82,10 +82,10 @@
     },
     {
       "name": "__cf_bm",
-      "value": "9Zj_m54TNOvPg9hmz5pIq_R8J4uNjkCiWwudiRPhsLQ-1798549470.742608-1.0.1.1-RnsXsovCGUNl1QwqFz2Y7dfmFrZQwShXWsVgrNXcur9ms7dsWO4M.dhX55at5njU4zGLVvi6iWkUIzrDEjj_p82KkSxi688mi4VrWswMbMER3f__exJmJ6VA5pKZP58c",
+      "value": "23GAhbFcyVoWVQKqPgMFqcUqbqOw3UX3znd_XFvs0kk-1798567233.410431-1.0.1.1-O30fbO0lOkUW_vyFGmCPa_DmvCdRRbR6fSBRY940.KduUMyRCRcrxoP3nRwZVn9IitJMyaQikwdVugK.Zjoho_Z1e882YpHNsSerWqKFbXtFrKOk9Cdxc95U_pTSN_o_",
       "domain": ".hostinger.com",
       "path": "/",
-      "expires": 1798551270.51883,
+      "expires": 1798569033.023529,
       "httpOnly": true,
       "secure": true,
       "sameSite": "None",
@@ -104,7 +104,7 @@
     },
     {
       "name": "wordpress_logged_in_34d70385d4fc1bd6464bdf3511161392",
-      "value": "satya.luckyanne%7C1798722271%7C764kK2AtaMoVAl4h8d554jL2KHS2IOEsfMaCzNyb4jP%7Ca186af34d13ab768b90984c038a3de6949844c2bc1bcf814f47b9c385412b7d3",
+      "value": "satya.luckyanne%7C1798740034%7CVshbLNpgtFpuQCe2RBeGylvj8lB85iPTEVNfWns3Orw%7Cad39d40789235b82db26199bb598885ddc7198409101cfc36595f2eecf8a0af6",
       "domain": "qa-cart.com",
       "path": "/",
       "expires": -1,
@@ -117,7 +117,7 @@
       "value": "pgs%3D2%7C%7C%7Ccpg%3Dhttps%3A%2F%2Fqa-cart.com%2F",
       "domain": ".qa-cart.com",
       "path": "/",
-      "expires": 1798551271,
+      "expires": 1798569037,
       "httpOnly": false,
       "secure": false,
       "sameSite": "Lax"
@@ -133,7 +133,7 @@
         },
         {
           "name": "storeApiNonce",
-          "value": "{\"nonce\":\"6497c69b9d\",\"timestamp\":1798549470.733}"
+          "value": "{\"nonce\":\"aea7a03821\",\"timestamp\":1798567237.522}"
         },
         {
           "name": "storeApiCartData",

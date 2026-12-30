@@ -1,7 +1,16 @@
 //import { test, expect } from "@playwright/test";
 // Import from our fixture file (not '@playwright/test') to get the custom LoggedInPage fixture.
 import {test,expect} from "../../fixtures/basefixtures";
-import addresses from "../../data/addresses.json";
+//import addresses from "../../data/addresses.json";
+
+import {readExcel} from "../../utils/excel-reader";
+import {AddressData} from "../../utils/types";
+
+//const billingAddress = addresses[0]; -//json file is not used because we are using the AddressData type from utils/types.ts to define the structure of the billingAddress object.
+// this is not used because we are using the AddressData type from utils/types.ts to define the structure of the billingAddress object.
+
+const addresses = readExcel<AddressData>("addresses.xlsx", "Addressdata");//read the "Addressdata" sheet from the Excel file and return an array of AddressData objects
+
 
 
 // ============================================================
@@ -14,7 +23,7 @@ import addresses from "../../data/addresses.json";
 //   baseUrl: "https://qa-cart.com/",
 // };
 // billingAddress now comes from data/addresses.json (first entry)
-const billingAddress = addresses[0];
+
 // const billingAddress = {
 //   firstName: "suresh",
 //   lastName: "nemani",
@@ -63,7 +72,8 @@ const billingAddress = addresses[0];
 // Billing Address Update Test
 // ============================================================
 test.describe("Profile Management  @profile", () => {
-  test("registered user successfully updates billing address @regression @sanity", async ({
+  addresses.forEach((billingAddress) => {
+  test(`registered user ${billingAddress.firstName} ${billingAddress.lastName} successfully updates billing address @regression @sanity`, async ({
     // LoggedInPage: page with the saved login session; ': page' renames it to page inside this test.
     LoggedInPage: page }) => {
     // --------------------------------------------------------
@@ -254,5 +264,6 @@ test.describe("Profile Management  @profile", () => {
     //     }),
     //   ).toBeVisible();
     // });
+  });
   });
 });
