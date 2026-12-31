@@ -34,6 +34,7 @@ export default defineConfig({
             use: {
                 browserName: 'chromium',
                 headless: false,
+                baseURL: process.env.BASE_URL
                
             }
         },

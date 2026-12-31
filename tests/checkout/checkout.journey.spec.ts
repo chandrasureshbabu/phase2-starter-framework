@@ -2,55 +2,11 @@
 // Import from our fixture file (not '@playwright/test') to get the custom LoggedInPage fixture.
 import {test,expect} from "../../fixtures/basefixtures";
 import searchData from "../../data/search.json";
-
-// ======================================================
-// Test Data
-// ======================================================
-
-// const loginData = {
-//     baseUrl: 'https://qa-cart.com/',
-//     username: 'satya.luckyanne@gmail.com',
-//     password: 'QA_Automation@2026',
-// };
-    //moved to data/search.json file
-// const testData = {
-//     search: {
-//         keyword: 'organic',
-//         maxPrice: '$25',
-//     },
-// };
+import { ShopPage } from "../../pages/ShopPage";
 
 
-//const search = searchData[0]; // Use the first entry from search.json for this test
 
-// ======================================================
-// Common Setup — Login before every test
-// ======================================================
 
-// Replaced by the LoggedInPage fixture: login is done once in helpers/auth.setup.ts,
-// and the fixture reuses that saved session instead of logging in before every test.
-// test.beforeEach(async ({ page }) => {
-
-//     await page.goto(loginData.baseUrl);
-
-//     await page.getByRole('textbox', {
-//         name: 'Username or email address'
-//     }).fill(loginData.username);
-
-//     await page.getByRole('textbox', {
-//         name: 'Password  Required'
-//     }).fill(loginData.password);
-
-//     await page.getByRole('button', {
-//         name: 'Log in'
-//     }).click();
-
-//     await expect(
-//         page.getByLabel('Account pages')
-//             .getByRole('link', { name: 'Log out' })
-//     ).toBeVisible();
-
-// });
 
 // ======================================================
 // Checkout Journey — Registered User Purchase Flow
@@ -70,6 +26,7 @@ test.describe('Checkout — registered user purchase journey @checkout @journey'
 
             // Variable to store dynamically generated order ID
             let orderId: string | undefined;
+            const shopPage = new ShopPage(page)
 
             // True when the filter leaves one match and the shop opens that product's page (set in Step 3)
             let isSingleProductPage = false;
@@ -85,18 +42,9 @@ test.describe('Checkout — registered user purchase journey @checkout @journey'
             // ──────────────────────────────────────────
             await test.step('Open DemoShop page', async () => {
 
-                // Fixture page starts blank: open the site first (already logged in via the saved session)
-                await page.goto('/');
+                
 
-                await page.getByRole('link', { name: 'DemoShop' }).click();
-
-                await expect(
-                    page.getByRole('heading', { name: 'DemoShop' })
-                ).toBeVisible();
-
-                await page.locator('ul.products li')
-                    .first()
-                    .waitFor({ state: 'visible' });
+                    await shopPage.navigateToShopPage()
 
             });
 
@@ -105,131 +53,29 @@ test.describe('Checkout — registered user purchase journey @checkout @journey'
             // ──────────────────────────────────────────
             await test.step('Search for products', async () => {
 
-                await page.getByRole('searchbox', { name: 'Search' })
-                    .fill(search.keyword);
-
-                await page.getByRole('button', { name: 'Search' }).click();
-
-                await expect(
-                    page.getByRole('heading', {
-                        name: `Search results: “${search.keyword}”`
-                    })
-                ).toBeVisible();
-
-                // Verify every result contains the search keyword
-                const products = page.locator('ul.products li');
-                await products.first().waitFor({ state: 'visible' });
-                const count = await products.count();
-
-                for (let i = 0; i < count; i++) {
-                    const title = await products.nth(i)
-                        .getByRole('heading')
-                        .textContent();
-                    expect(title?.toLowerCase())
-                        .toContain(search.keyword.toLowerCase());
-                }
+                
+                await shopPage.searchProduct(search.keyword)
 
             });
 
             // ──────────────────────────────────────────
-            // Step 3 — Apply maximum price filter
+            // Step 3 — Apply maximum price filter and Filter
             // ──────────────────────────────────────────
             await test.step('Apply maximum price filter', async () => {
 
-                await page.getByRole('textbox', {
-                    name: 'Filter products by maximum'
-                }).fill(search.maxPrice);
-
-                // Convert "$25" to numeric 25 for comparison
-                const maxPriceNum = Number(
-                    search.maxPrice.replace('$', '')
-                );
-
-                // Wait for whichever page the shop shows: the filtered list or a single product page
-                const filterLabel = page.getByText(`Up to $${maxPriceNum}`);
-                await expect(
-                    filterLabel.or(singleAddToCartButton).first()
-                ).toBeVisible();
-                isSingleProductPage = await singleAddToCartButton.isVisible();
-
-                // Only one match (e.g. 'farm' up to $33): check that product's price, there is no list to loop over
-                if (isSingleProductPage) {
-                    // .last() picks the current price when a sale also shows the old price
-                    const singlePriceText = await page.locator('p.price .amount')
-                        .last()
-                        .textContent();
-                    expect(Number(singlePriceText?.replace(/[^0-9.]/g, '')))
-                        .toBeLessThanOrEqual(maxPriceNum);
-                    return; // leaves Step 3 only; the test continues with Step 4
-                }
-
-                // Verify every product is within the price range
-                const products = page.locator('ul.products li');
-                await products.first().waitFor({ state: 'visible' });
-                const count = await products.count();
-
-                for (let i = 0; i < count; i++) {
-                    const priceText = await products.nth(i)
-                        .locator('.price')
-                        .textContent();
-                    const price = Number(
-                        priceText?.replace(/[^0-9.]/g, '')
-                    );
-                    expect(price).toBeLessThanOrEqual(maxPriceNum);
-                }
+                await shopPage.applyPriceFitler(search.maxPrice)
 
             });
 
             // ──────────────────────────────────────────
-            // Step 4 — Add first product to cart
+            // Step 4 — Add product to cart and verify cart
             // ──────────────────────────────────────────
-            await test.step('Add product to cart', async () => {
+            await test.step('Add product to cart and verify cart', async () => {
 
-                let productName: string | null;
+                const productName = await shopPage.addProductToCart();
 
-                if (isSingleProductPage) {
-                    // Single match: the product name is the page's main heading
-                    productName = await page.getByRole('heading', { level: 1 })
-                        .textContent();
-                    expect(productName).toBeTruthy();
-
-                    // The product page confirms with a message instead of an 'added' button class
-                    await singleAddToCartButton.click();
-                    await expect(
-                        page.getByText(/added to your cart/i).first()
-                    ).toBeVisible();
-                } else {
-                    // Several matches: use the first product in the filtered list
-                    const firstProduct = page.locator('ul.products li').first();
-                    await firstProduct.waitFor({ state: 'visible' });
-                    productName = await firstProduct
-                        .getByRole('heading')
-                        .textContent();
-                    expect(productName).toBeTruthy();
-
-                    // Click Add to Cart and verify button state changes
-                    const addToCartButton = firstProduct.getByRole('button', {
-                        name: /Add to cart/i
-                    });
-                    await addToCartButton.click();
-                    await expect(addToCartButton).toHaveClass(/added/);
-                }
-
-                // Navigate to cart and verify product is present
-                const cartLink = page.getByRole('link', {
-                    name: /View Shopping Cart/i
-                });
-                await expect(cartLink).toBeVisible();
-                await Promise.all([
-                    page.waitForURL(/mycart/),
-                    cartLink.click()
-                ]);
-
-                await page.waitForLoadState('domcontentloaded');
-
-                await expect(
-                    page.getByText(productName!, { exact: true })
-                ).toBeVisible();
+                // Open the cart, where the "Proceed to checkout" link used in Step 5 is
+                await shopPage.verifyProductInCart(productName);
 
             });
 

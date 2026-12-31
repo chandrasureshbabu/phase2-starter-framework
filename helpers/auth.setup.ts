@@ -1,8 +1,20 @@
 // HELPER: logs in once through the UI and saves the session to auth/storageState.json.
-// Flow: auth.setup.ts (saves session) -> basefixtures.ts (loads it) -> specs (use LoggedInPage).
+//
+// FULL FLOW - from the login data to the specs:
+//   1. .env                  stores BASE_URL, DEMO_USER, DEMO_PASS
+//   2. playwright.config.ts  dotenv.config() copies them into process.env
+//   3. auth.setup.ts         reads process.env into the loginData object (this file)
+//   4. auth.setup.ts         passes loginData to the LoginPage methods
+//   5. LoginPage.ts          opens the site, fills the username and password, clicks 'Log in'
+//   6. auth.setup.ts         saves the logged-in session to auth/storageState.json
+//   7. basefixtures.ts       loads that file into a new browser context
+//   8. specs                 use LoggedInPage, so they start already logged in
+//
 // Runs automatically before the specs: the 'chromium' project depends on 'setup' in playwright.config.ts.
-import {test as setup,expect} from '@playwright/test';
+import {test as setup} from '@playwright/test';
 import path from 'path';
+import {LoginPage} from '../pages/LoginPage';
+
  
 //--------------------------------------------------------
 //auth state output path
@@ -20,7 +32,7 @@ const authFile = path.join(__dirname, '..','auth','storageState.json');
  * The ! is TypeScript's non-null assertion operator. 
  * It tells TypeScript: "I'm sure this value is not undefined or null, so don't give me an error."
  * Why it's needed here: a variable might be missing from .env,
- *  so TypeScript gives every process.env value this type:
+ *  so TypeScript gives every process.env value this type: string | undefined
  */
 const loginData = {
   user: process.env.DEMO_USER!,      // login username
@@ -32,30 +44,18 @@ const loginData = {
 //setup once and save session state to file
 //---------------------------------------------------------
 setup('authenticate and save session state', async ({ page,context }) => {
+
+    const loginPage = new LoginPage(page);//create instance of LoginPage class
  
     // Navigate to application
-    await page.goto(loginData.baseUrl);
+    await loginPage.navigateToLoginPage(loginData.baseUrl);//use navigateToLoginPage method from LoginPage class
  
     // Login using registered user credentials
-    await page.getByRole('textbox', {
-        name: 'Username or email address'
-    }).fill(loginData.user);
- 
-    await page.getByRole('textbox', {
-        name: 'Password Required'
-    }).fill(loginData.password);
- 
-    await page.getByRole('button', {
-        name: 'Log in'
-    }).click();
- 
+    await loginPage.login(loginData.user, loginData.password);//use login method from LoginPage class
+
     // Verify login succeeded
-    await expect(
-        page.getByLabel('Account pages')
-            .getByRole('link', { name: 'Log out' })
-    ).toBeVisible();
- 
- 
+    await loginPage.verifyLoginSuccess();//use verifyLoginSuccess method from LoginPage class
+
     await context.storageState({ path: authFile });//save session state to file
     console.log(`>>>>--------------------Session state saved to ${authFile}`);//print message to console
 })
